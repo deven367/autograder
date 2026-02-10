@@ -1,0 +1,18 @@
+services:
+  orga-runner1:
+    build: .
+    image: self-hosted-runners/orga-runner1
+    environment:
+      ORG: ${ORG_A}
+      RUNNER_NAME: orga-runner-1
+      GITHUB_PAT: ${ORG_A_PAT}
+      GHE_HOST: github.iu.edu
+
+  orga-runner2:
+    build: .
+    image: self-hosted-runners/orga-runner2
+    environment:
+      ORG: ${ORG_A}
+      RUNNER_NAME: orga-runner-2
+      GITHUB_PAT: ${ORG_A_PAT}
+      GHE_HOST: github.iu.edu
