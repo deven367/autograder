@@ -1,6 +1,9 @@
 services:
   orga-runner1:
-    build: .
+    build:
+      context: .
+      args:
+        AUTH_TOKEN: ${AUTH_TOKEN}
     image: self-hosted-runners/orga-runner1
     environment:
       ORG: ${ORG_A}
@@ -9,7 +12,10 @@ services:
       GHE_HOST: github.iu.edu
 
   orga-runner2:
-    build: .
+    build:
+      context: .
+      args:
+        AUTH_TOKEN: ${AUTH_TOKEN}
     image: self-hosted-runners/orga-runner2
     environment:
       ORG: ${ORG_A}
